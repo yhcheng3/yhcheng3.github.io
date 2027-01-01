@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An Engineer’s Guide to the World — Y. H. Cheng</title>
+  <meta name="description" content="Looking at technologies, institutions, and everyday systems through three engineering lenses: protocols, abstractions, and optimisation." />
+  <link rel="canonical" href="https://yhcheng3.github.io/essays/engineers-guide-to-the-world.html" />
+  <link rel="icon" type="image/svg+xml" href="../images/mark.svg" />
+  <link rel="alternate" type="application/rss+xml" title="Y. H. Cheng" href="../feed.xml" />
+  <meta property="og:site_name" content="Y. H. Cheng" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="An Engineer’s Guide to the World" />
+  <meta property="og:description" content="Looking at technologies, institutions, and everyday systems through three engineering lenses: protocols, abstractions, and optimisation." />
+  <meta property="og:url" content="https://yhcheng3.github.io/essays/engineers-guide-to-the-world.html" />
+  <meta property="og:image" content="https://yhcheng3.github.io/images/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="An Engineer’s Guide to the World" />
+  <meta name="twitter:description" content="Looking at technologies, institutions, and everyday systems through three engineering lenses: protocols, abstractions, and optimisation." />
+  <meta name="twitter:image" content="https://yhcheng3.github.io/images/og-cover.jpg" />
+  <link rel="stylesheet" href="../css/fonts.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">Y. H. Cheng</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="../writing.html" aria-current="location">Writing</a>
+    </nav>
+  </header>
+
+  <main class="essay-shell">
+    <!-- Quiet Margin TOC (wide viewports only) -->
+    <aside class="margin-toc" aria-label="Essay sections">
+      <div class="margin-toc-label">Contents</div>
+      <ul>
+        <li><a href="#intro">Introduction</a></li>
+        <li><a href="#part-1">I. Protocols</a></li>
+        <li><a href="#part-2">II. Abstractions</a></li>
+        <li><a href="#part-3">III. Optimisation</a></li>
+        <li><a href="#epilogue">Epilogue</a></li>
+        <li><a href="#references">References</a></li>
+      </ul>
+    </aside>
+
+    <header class="essay-header reveal">
+      <h1>An Engineer’s Guide to the World</h1>
+      <p class="essay-subtitle">
+        Looking at technologies, institutions, and everyday systems through three engineering lenses: protocols, abstractions, and optimisation.
+      </p>
+      <div class="essay-meta">Dec 2026 &middot; 17 min read</div>
+    </header>
+
+    <article class="essay reveal reveal-delay-1">
+      <figure>
+        <img src="../images/hero-engineers-world.webp" width="1344" height="756" fetchpriority="high" decoding="async" alt="Isometric cutaway illustration of the world as an engineered stack of dovetail joinery, brass gears, rivers, shipping containers, blueprint planes, and sunlit cities" />
+        <figcaption><strong>Figure 1.</strong> Isometric cutaway of the essay’s three layers: interlocking joinery and gears, shipping networks, and urban systems.</figcaption>
+      </figure>
+
+      <nav class="inline-toc" aria-label="Table of Contents">
+        <div class="toc-heading">In This Essay</div>
+        <ol>
+          <li><a href="#intro">Introduction: Our Complex World</a></li>
+          <li><a href="#part-1">Part I: Everything Is a Protocol</a></li>
+          <li><a href="#part-2">Part II: Everything Can Be Abstracted Away</a></li>
+          <li><a href="#part-3">Part III: Everything Is an Optimisation Problem</a></li>
+          <li><a href="#epilogue">Epilogue: The World as Your Laboratory</a></li>
+          <li><a href="#references">References &amp; Further Reading</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="intro" class="no-rule">Introduction: Our Complex World</h2>
+
+      <p>Look at any ordinary morning. You wake to an alarm driven by quartz piezoelectric oscillations, brew coffee boiled by a regulated resistive load fed from a synchronised continental power grid, check messages routed across undersea fibre-optic cables in standardised packets, and step onto pavement governed by traffic laws, insurance markets, and civil-engineering tolerances.</p>
+
+      <p>Most of us experience this world as a blur of separate domains: technology over here, law over there, economics in the newspaper, biology inside our skin. Beneath the separate vocabularies, most complex systems—engineered and biological alike—follow three ideas:</p>
+
+      <ol>
+        <li><strong>Everything is a protocol</strong> — things only work because they agree on how to talk to one another.</li>
+        <li><strong>Everything can be abstracted away</strong> — complexity scales only when we hide the details inside clean boundaries.</li>
+        <li><strong>Everything is an optimisation problem</strong> — systems change over time as their parts compete to satisfy shifting constraints.</li>
+      </ol>
+
+      <!-- PART I -->
+      <h2 id="part-1">Part I: Everything Is a Protocol</h2>
+
+      <figure>
+        <img src="../images/part1-protocols-dovetail.webp" width="1344" height="756" loading="lazy" decoding="async" alt="Editorial illustration of interlocking wooden dovetail joints transitioning into standardised shipping containers along parallel railway tracks beneath a constellation of tools and gears" />
+        <figcaption><strong>Figure 2.</strong> Interlocking interfaces across scales: wooden dovetail joinery, intermodal shipping containers, and standard-gauge rail.</figcaption>
+      </figure>
+
+      <h3>The World as Representation</h3>
+
+      <p>Start at the level of a single <strong>node</strong>—an individual object, machine, or person. In engineered systems, representations split cleanly along two directions. Externally, <strong>the same object can expose different interfaces</strong>: you can delete the same file from a command line or a graphical File Explorer, while a bank account appears simultaneously as a database ledger row, a JSON payload from a REST or GraphQL API, an ATM receipt, and a legal claim. Internally, <strong>the same interface can hide entirely different implementations</strong>: bubble sort and quicksort answer the same <code>sort()</code> call while doing different work behind it. What I see is not what they see. Mathematics runs on the same separation: a quantity is unchanged whether written as <code>4</code>, <code>IV</code>, or <code>100</code> in binary, and a geometric vector exists independently of whichever coordinate axes you impose on it.</p>
+
+      <p>Trouble begins the moment two nodes try to collaborate. <em>“It works on my machine”</em> means nothing: software—or an idea—is useless if it stays trapped on one platform. Moving work reliably across machines or minds requires <strong>portability</strong> (running consistently across different underlying platforms) and <strong>interoperability</strong> (letting distinct systems exchange data and work together across a shared interface). A node with no compatible edges is functionally invisible; leverage sits at the interfaces that tie the graph together.</p>
+
+      <h3>The World as Standards</h3>
+
+      <p>If representations describe the nodes, <strong>standards govern the edges</strong>—the shared rules that make me see what others see. If every pair of nodes had to invent a bespoke way to connect, the number of custom adapters in a network of <em>N</em> tools would explode quadratically—roughly <em>N</em>(<em>N</em> &minus; 1)/2 translations. <strong>Standards collapse that quadratic mess into linear scale.</strong> Agree on one shared contract, and every participant only needs to speak <em>one</em> interface to interoperate with everyone else.</p>
+
+      <p>Container shipping is the cleanest proof. Before 1956, maritime trade relied on <em>break-bulk shipping</em>: dockworkers loaded and unloaded loose sacks, barrels, and crates by hand. In 1956, Malcom McLean shipped 58 detachable metal truck bodies on a refitted tanker, cutting pier loading costs from roughly $5.83 per ton to <strong>15.8 cents per ton</strong>—a drop of more than 90%.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+
+      <p><strong>Standardisation</strong> made this possible. Once international bodies codified container dimensions (<a href="https://www.iso.org/standard/76912.html" target="_blank" rel="noopener">ISO 668</a>) and corner twist-lock fittings (<a href="https://www.iso.org/standard/66461.html" target="_blank" rel="noopener">ISO 1161</a>), a single box could move straight from factory to truck chassis to railcar to ocean crane without anyone unpacking its contents.</p>
+
+      <p>The same pattern shows up elsewhere:</p>
+
+      <ul>
+        <li><strong>Rail gauges:</strong> Early nineteenth-century railways were built to incompatible track widths, forcing passengers and freight to unload at regional borders (“break of gauge”). Converging on standard gauge (1,435 mm, codified in Britain’s <a href="https://en.wikipedia.org/wiki/Railway_Regulation_(Gauge)_Act_1846" target="_blank" rel="noopener">Gauge Act of 1846</a>) turned disconnected local lines into national networks.</li>
+        <li><strong>Radio spectrum and quality management:</strong> Strict frequency allocations keep wireless devices from drowning one another out, while quality standards such as ISO 9001 ensure specifications are actually met on the factory floor—because a poorly enforced standard is no standard at all.</li>
+        <li><strong>POSIX and open-source ecosystems:</strong> By defining a shared operating-system interface (<a href="https://pubs.opengroup.org/onlinepubs/9699919799/" target="_blank" rel="noopener">POSIX / IEEE Std 1003.1</a>), Unix-like systems allowed software written once to compile and run across decades of different hardware.</li>
+        <li><strong>ROS (Robot Operating System):</strong> Before <a href="https://www.ros.org/" target="_blank" rel="noopener">ROS</a>, robotics labs routinely rewrote motor drivers, perception pipelines, and coordinate transforms from scratch for every robot. Standardising message passing between nodes transformed robotics from isolated bespoke prototypes into a composable open-source ecosystem.</li>
+        <li><strong>The chip as a platform:</strong> Even silicon obeys the ecosystem law. A microprocessor succeeds not merely because its transistors switch fast, but because its instruction set, developer toolchain, and third-party libraries turn the chip into a shared substrate on which thousands of other companies can build.</li>
+      </ul>
+
+      <p>Standards are rarely settled politely because of <strong>path dependence</strong> and <strong>protocol stickiness</strong>: once an ecosystem locks onto an interface, switching costs make even superior replacements hard to adopt. That explains both format wars (AC against DC, VHS against Betamax, Blu-ray against HD DVD) and patent rent-seeking over 3G, 4G, and 5G standards, where embedding your IP in a mandatory protocol lets you tax every device on the network for decades.</p>
+
+      <h3>The World as a Dovetail</h3>
+
+      <p>A single standard connects two nodes; real systems emerge when dozens of interfaces interlock end-to-end. A <strong>dovetail joint</strong> has no strength on its own—it holds load only when paired with its counterpart. Which joint an engineer chooses still reflects local realities (where woodworking skill outpaces anti-rust metallurgy, you cut dovetails; where skilled labour is scarce, you drive iron nails), yet the deeper principle is <strong>complementarity</strong>: a component is useful only when its outputs plug cleanly into the next link in the chain.</p>
+
+      <p>A compiler is useless without an editor, an operating system, and a CPU; a container ship is useless without gantry cranes, standardised railcars, and customs treaties. Zoom out to the economy and the same logic governs flows of goods, capital, and people along a <strong>value chain</strong>: raw ore becomes wafers, wafers become chips, chips become servo drives, and drives become factory robots, with each firm occupying one dovetailed link that only generates value when the whole chain clicks together.</p>
+
+      <p>Nor are these interlocking protocols confined to machines. Legal codes, contracts, and accounting standards serve as social interfaces—shared rules that moderate human behaviour and let strangers transact without renegotiating trust from scratch. Together, <strong>representations</strong> describe the nodes, <strong>standards</strong> define the edges, and <strong>dovetailing</strong> composes them into a working graph: bricks, stud-and-cavity tolerances, and a Lego city; people, language and law, and a functioning society.</p>
+
+      <p>Protocols wire the world horizontally, linking independent parts into million-step chains—yet a million-part chain works only if no individual has to understand what happens inside the other 999,999 parts.</p>
+
+      <!-- PART II -->
+      <h2 id="part-2">Part II: Everything Can Be Abstracted Away</h2>
+
+      <figure>
+        <img src="../images/part2-abstractions-systems.webp" width="1344" height="756" loading="lazy" decoding="async" alt="Exploded isometric stack of four translucent layers rising from silicon crystal lattices to logic gates, modular blocks with feedback loops, and a living miniature city" />
+        <figcaption><strong>Figure 3.</strong> Vertical abstraction stack: silicon crystal lattices, digital logic gates, modular feedback systems, and an urban grid.</figcaption>
+      </figure>
+
+      <h3>The World as Abstraction Layers</h3>
+
+      <p>Start at the microscopic scale: to analyse a bridge, a civil engineer does not solve the Schrödinger equation for every iron atom in a steel girder. They draw a <strong>free-body diagram</strong>—replacing trillions of subatomic interactions with a handful of force vectors. To design an amplifier, an electrical engineer draws a <strong>circuit schematic</strong>, treating messy electromagnetic fields as idealised resistors, capacitors, and transistors. Mathematicians do the same in pure thought: a <strong>matrix</strong> collapses a sprawling system of linear equations into a single constructed object you can multiply, invert, and reason about at a higher layer.</p>
+
+      <p>In each case, we deliberately perform <em>lossy modelling</em>—throwing away lower-level information so that our finite brains can reason about the whole. Defending his operational calculus against purists who demanded foundational proofs first, electrical engineer Oliver Heaviside put it plainly:</p>
+
+      <blockquote>
+        <p>“Shall I refuse my dinner because I do not fully understand the process of digestion?”<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+      </blockquote>
+
+      <p>Stack enough of these disciplined omissions on top of one another, and you get <strong>abstraction layers</strong>. In modern computing, a developer writing a single line of application code relies on an operating system, which relies on an Instruction Set Architecture (ISA), which relies on pipelined digital logic gates, which rely on CMOS transistors, which rely on solid-state quantum physics. Similarly, the <a href="https://en.wikipedia.org/wiki/OSI_model" target="_blank" rel="noopener">OSI networking model</a> lets someone design an encrypted chat app without worrying whether packets travel over Wi-Fi radio waves, copper Ethernet, or undersea glass fibres.</p>
+
+      <p>This vertical division also acts as an <strong>economic engine</strong>:</p>
+
+      <ol>
+        <li><strong>It enables division of labour.</strong> Specialists at Layer 5 can innovate without retraining in Layer 1.</li>
+        <li><strong>It breaks vertical monopolies.</strong> In the vertically integrated IBM mainframe era, one company owned the hardware, operating system, software, and service contract. In modular ecosystems like Linux, RISC-V, or ROS, clean horizontal interfaces let independent competitors supply interchangeable layers of the stack, turning closed monoliths into open supply chains.</li>
+      </ol>
+
+      <p>Even <strong>human knowledge itself</strong> is organised less by “purity” than by abstraction layer. Physics, chemistry, biology, psychology, and economics each work at a different resolution of reality—moving from wavefunctions to molecular bonds, cells, beliefs, and market incentives by deliberately discarding the layer below.</p>
+
+      <figure>
+        <img src="../images/diagram-abstraction-stack.svg" width="760" height="424" loading="lazy" decoding="async" alt="Diagram comparing the computing abstraction stack side-by-side with academic disciplines as abstraction layers" />
+        <figcaption><strong>Figure 4.</strong> The computing abstraction stack placed alongside academic disciplines, from fundamental physics up to institutions.</figcaption>
+      </figure>
+
+      <h3>The World as Modules and Systems</h3>
+
+      <p>At the macroscopic scale, the world consists of <strong>modules wired into systems</strong>.</p>
+
+      <p>Almost every technical diagram—directed acyclic graphs (DAGs), flowcharts, electrical pinouts, Bayesian networks, neural network architectures, and global supply-chain maps—shares the same grammar: <strong>boxes (modules) and arrows (relationships)</strong>. Standards let a component move between systems (<em>portability</em>); clean modular boundaries do the reverse, giving a system <em>replaceability</em>: swap out a failing supplier or a worn-out turbine blade without redesigning the entire machine. Even a mathematical proof works this way: break a hard theorem into subproblems, prove each <strong>lemma</strong> once, seal its details behind a clean statement, and plug it into larger proofs without re-deriving its internals every time.</p>
+
+      <p>Yet a system is never just a static pile of parts. Under a <a href="https://plato.stanford.edu/entries/process-philosophy/" target="_blank" rel="noopener"><strong>process ontology</strong></a>, what looks like a solid “thing” is really a persistent pattern of ongoing activity—a river whose water is replaced every second, a human body whose cells continually turn over, or a firm that survives decades after its founders leave. Engineers formalise this exact idea with <strong>automata and state machines</strong>: a system defined by its internal states and transition rules, taking inputs, updating its state, and emitting outputs over time. Whether you are modelling a vending machine, a TCP handshake, a metabolic pathway, or a bureaucratic approval workflow, you are describing a state machine unfolding in time.</p>
+
+      <p>When enough modules interact, <strong>emergence</strong> appears—collective behaviours that none of the individual parts possess alone. No single neuron can hold a thought, yet eighty-six billion wired together do. Philosophers still debate how far functional organisation alone can go: in his 1978 <a href="https://plato.stanford.edu/entries/functionalism/" target="_blank" rel="noopener">“China Brain” thought experiment</a>, Ned Block asked whether a billion people communicating via two-way radios to simulate the exact firing pattern of a human brain would actually <em>feel</em> pain or see the colour red.<sup class="cite"><a href="#ref-3">[3]</a></sup> Setting consciousness aside, emergence shows up constantly in engineering: traffic jams materialise on highways with no accident ahead, financial markets crash when rational individuals simultaneously panic, and—by design—decentralised consensus protocols such as blockchains maintain global agreement without a central referee.</p>
+
+      <h3>The World as a Running Machine</h3>
+
+      <p>Treating organisations, machines, and organisms as systems gives you a few diagnostic tools:</p>
+
+      <ul>
+        <li><strong>Time lags and systemic inertia:</strong> When feedback arrives late, controllers overcorrect. Turn a shower knob with slow plumbing and you oscillate between scalding and freezing; run a supply chain with multi-month shipping delays and a tiny bump in retail demand whipsaws into massive factory overproduction (the <em>bullwhip effect</em>).</li>
+        <li><strong>Information flow and accountability:</strong> Many “cultural” failures in companies or governments are <em>routing bugs</em>—critical feedback never reaches the decision-maker, or incentives decouple authority from consequences. Clear single-point ownership—tying a named owner directly to an outcome—works by tightening the feedback loop between decision and result.</li>
+        <li><strong>Ablation tests:</strong> Borrowed from neuroscience and machine learning, the simplest way to know what a module actually does is to remove or disable it in isolation and observe what breaks.</li>
+        <li><strong>Edge cases and boundary conditions:</strong> Most models hold comfortably in the middle of their operating range and fail at the extremes. Whether testing software against malformed inputs, solving differential equations at a physical boundary, or probing ambiguities in a statute, engineers inspect the margins—because that is where hidden assumptions break.</li>
+        <li><strong>Leverage points:</strong> Donella Meadows’s <a href="https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/" target="_blank" rel="noopener">leverage points</a> rank twelve ways to intervene in a complex system.<sup class="cite"><a href="#ref-4">[4]</a></sup> Politicians and managers spend 90% of their energy arguing over the <em>lowest-leverage</em> knobs—tweaking numbers, budgets, and tax percentages—while the highest leverage lies in altering <strong>information flows, system rules, overarching goals, and the underlying paradigm itself</strong>.</li>
+        <li><strong>Feedback loops:</strong> Complex systems stabilise or run away depending on how outputs feed back into inputs. <em>Balancing (negative) loops</em> resist drift—thermostats holding room temperature, or biological homeostasis using pancreatic insulin and arterial baroreceptors to keep blood glucose and pressure steady. <em>Reinforcing (positive) loops</em> amplify change into virtuous or <strong>vicious cycles</strong>: a bank run where withdrawals trigger panic that causes more withdrawals, an arms race, a debt spiral, or an autoimmune cytokine storm. Treating any symptom in isolation without mapping its feedback loops is like debugging a distributed system from a single log file.</li>
+      </ul>
+
+      <p>Inside any large system—a corporation, a market, an ecosystem—the modules are not passive gears. They are agents running their own optimisation loops.</p>
+
+      <!-- PART III -->
+      <h2 id="part-3">Part III: Everything Is an Optimisation Problem</h2>
+
+      <figure>
+        <img src="../images/part3-optimization-dawn.webp" width="1344" height="756" loading="lazy" decoding="async" alt="Editorial illustration of an ascending spiral transforming from a glowing vacuum tube through silicon wafers and origami solar panels toward a geometric sunrise over an engineer's drafting table" />
+        <figcaption><strong>Figure 5.</strong> Turnover of physical substrates over time: vacuum tubes, silicon wafers, and deployable origami solar arrays.</figcaption>
+      </figure>
+
+      <h3>The World as Bottlenecks and Incentives</h3>
+
+      <p>Every real engineering problem is a constrained optimisation: maximise some objective (throughput, safety, lifespan, profit) subject to finite resources (power consumption, human hours, FLOPS, latency, capital). In practice, engineers rarely chase mathematical perfection; they settle for the cheapest good-enough <strong>approximation</strong> that satisfies the constraints. Improving a workflow begins by inspecting its structural properties—especially its <strong>bottlenecks and critical paths</strong>. Speeding up a non-bottleneck stage buys you nothing; real gains come from <strong>parallelising</strong> independent stages, <strong>pipelining</strong> overlapping work so idle resources stay busy, and <strong>streamlining</strong> away redundant handoffs. The same bottleneck logic applies across domains: moving a hairdryer out of a shared bathroom so an occupied shower does not block someone drying their hair is the same structural move as pulling a non-critical subroutine outside a mutex lock in concurrent code.</p>
+
+      <p>In larger systems, though, the parts rarely share a single objective function. A corporation may declare its goal to be “delighting customers”, yet each human subsystem inside it is simultaneously optimising for <em>salary, promotion, peer status, and avoiding blame</em>. Whenever multiple optimising agents share an environment, <strong>game theory</strong> takes over: each actor’s best move depends on what everyone else is doing. Rational individuals can then lock themselves into collective traps—price wars, overfishing, credential arms races, or risk-averse bureaucracies where everyone plays defence—settling into a stable equilibrium that nobody actually wants.</p>
+
+      <p>This produces <strong>Goodhart’s Law</strong>:</p>
+
+      <blockquote>
+        <p>“When a measure becomes a target, it ceases to be a good measure.”<sup class="cite"><a href="#ref-5">[5]</a></sup></p>
+      </blockquote>
+
+      <p>Judge researchers by paper and citation counts, and journals fill with incremental fragmentation; subsidise patent volume, and firms file junk patents; judge students purely by standardised test scores, and schools teach to the test without building understanding. Whenever a system produces baffling, perverse results, look first at what metric its subsystems are actually optimising.</p>
+
+      <h3>The World in Motion</h3>
+
+      <p>Because constraints and technologies keep shifting, the world never settles into a permanent optimum; transformation moves in two rhythms:</p>
+
+      <ol>
+        <li><strong>Same purpose, radically different substrate.</strong> The underlying human need—switching signals, displaying light, storing memory—stays constant while the physical implementation turns over completely. Analogue gave way to digital; bulky cathode-ray tubes yielded to LCDs and then OLEDs; vinyl grooves gave way to optical CDs and solid-state flash memory; fragile glass <a href="https://www.youtube.com/watch?v=_-JzxX75oYc" target="_blank" rel="noopener">vacuum tubes</a> collapsed into solid-state <a href="https://www.youtube.com/watch?v=V9xUQWo4vN0" target="_blank" rel="noopener">transistors</a> and monolithic <a href="https://www.youtube.com/watch?v=z47Gv2cdFtA" target="_blank" rel="noopener">integrated circuits</a>. Tomorrow’s computers may do the same across optical, biological, or quantum substrates. Yet the underlying principles often outlive the hardware: the information theory developed to analyse channel capacity and signal-to-noise ratios on early telegraph and telephone lines still governs packets crossing the modern internet.</li>
+        <li><strong>Creative destruction—via both fusion and fission.</strong> Innovation restructures industries through <a href="https://www.econlib.org/library/Enc/CreativeDestruction.html" target="_blank" rel="noopener"><em>creative destruction</em></a> in two opposite directions at once:
+          <ul>
+            <li><strong>Fusion:</strong> Entire physical industries collapse into software protocols riding a single universal network. Radio broadcasts, record stores, landline telephony, newspapers, and cinema distribution all fused into packets travelling over TCP/IP. E-commerce compressed traditional trade intermediaries; streaming and social platforms bypassed legacy music distributors.</li>
+            <li><strong>Fission:</strong> Whenever a domain matures and grows too complex for one abstraction layer, it splits into specialised offspring. Physics branched into electrical engineering, which spun off computer science, which fragmented into operating systems, distributed databases, robotics, and domain-specific AI models.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <p>Automation eliminates <em>tasks</em>, yet technology also creates professions whenever it unlocks <strong>functions once too expensive to exist</strong>. In the 1960s, an architectural bid might include a few hand-inked elevation sketches; today, cheap 3D rendering supports a whole industry of photorealistic visualisation artists, lighting specialists, and real-time walkthrough engineers—jobs that could not exist until the underlying compute became abundant.</p>
+
+      <p><strong>Revolutions are almost always systemic, compounding across abstraction layers.</strong> Today’s large language models would be impossible without GPUs packing tens of billions of transistors onto a single die. Yet no human team could manually draw tens of billions of transistors; modern Very-Large-Scale Integration (VLSI) only exists because Mead and Conway’s scalable <a href="https://ai.eecs.umich.edu/people/conway/VLSI/VLSIText/VLSIText.html" target="_blank" rel="noopener">VLSI design rules</a> catalysed Electronic Design Automation (EDA) software.<sup class="cite"><a href="#ref-6">[6]</a></sup> Now the loop has closed: AI systems trained on those chips are being used to optimise placement, routing, and verification in the <em>next</em> generation of EDA tools—which will fabricate the <em>next</em> generation of AI accelerators.</p>
+
+      <figure>
+        <img src="../images/diagram-eda-vlsi-spiral.svg" width="680" height="340" loading="lazy" decoding="async" alt="Diagram showing the EDA–VLSI–AI upward bootstrapping spiral: AI automates chip design in EDA tools, EDA lays out denser VLSI silicon, and denser silicon delivers more compute for AI" />
+        <figcaption><strong>Figure 6.</strong> Breakthroughs compound across layers: software designs denser chips, which unlock smarter software.</figcaption>
+      </figure>
+
+      <p>The same systemic dependency governs human capital. Policymakers routinely talk about “training world-class PhD researchers” as if graduate schools were isolated factories; in practice, a thriving research frontier depends on primary teachers, secondary labs, public libraries, and open technical cultures fifteen years upstream.</p>
+
+      <p><strong>No specialised knowledge is useless if you intend to innovate, because breakthroughs happen when ideas cross-pollinate across abstraction layers.</strong></p>
+
+      <ul>
+        <li><strong>Gordon Moore</strong>, co-founder of Intel and author of <a href="https://newsroom.intel.com/wp-content/uploads/sites/11/2018/05/moores-law-electronics.pdf" target="_blank" rel="noopener">Moore’s Law (1965)</a>, did not train as an electrical engineer—he earned his PhD in <strong>physical chemistry</strong> from Caltech in 1954.<sup class="cite"><a href="#ref-7">[7]</a></sup> Precisely because semiconductor fabrication is applied surface chemistry and materials physics, a chemist helped build the semiconductor industry.</li>
+        <li><strong>Origami in outer space:</strong> In 1970, Japanese astrophysicist Koryo Miura invented the rigid tessellation known as the <a href="https://en.wikipedia.org/wiki/Miura_fold" target="_blank" rel="noopener"><em>Miura fold</em></a>, allowing a flat sheet to expand or stow in one continuous motion. In 1995, Japan’s Space Flyer Unit deployed the first Miura-folded solar array in orbit; more recently, engineers at <a href="https://www.jpl.nasa.gov/news/solar-power-origami-style/" target="_blank" rel="noopener">NASA JPL and Brigham Young University</a> teamed up with origami theorists to fold 25-metre solar arrays into compact 2.7-metre rocket payloads.<sup class="cite"><a href="#ref-8">[8]</a></sup></li>
+        <li><strong>The physics of dry spaghetti:</strong> Why does a dry strand of spaghetti almost always shatter into three or more pieces when bent, rather than snapping cleanly in two? The question stumped Richard Feynman and earned physicists Basile Audoly and Sébastien Neukirch the <strong>2006 Ig Nobel Prize</strong> when they proved that the initial snap unleashes flexural bending waves triggering cascading secondary fractures.<sup class="cite"><a href="#ref-9">[9]</a></sup> Trivial on the surface, yet understanding brittle fracture cascades informs how engineers design optical fibres, composite beams, and structural poles.</li>
+      </ul>
+
+      <p>Curiosity-driven basic research looks inefficient only to people who mistake short-term exploitation for long-term exploration.</p>
+
+      <h3>The World Ahead</h3>
+
+      <p>Two opposing trends are unfolding at once:</p>
+
+      <ol>
+        <li><strong>Decentralised production and prosumerism.</strong> Falling hardware costs and open-source tooling are turning consumers into producers. Desktop 3D printers turn individuals into micro-manufacturers; rooftop solar arrays tied into bidirectional grids (such as Hong Kong’s CLP Feed-in Tariff scheme) turn ordinary households into distributed power stations selling surplus electricity back to the utility. In software, large language models push the same shift further: one person can now build custom tools that once required an engineering team.</li>
+        <li><strong>Skyrocketing barriers to entry at the frontier.</strong> At the physical and computational base, the opposite is happening. Compare a medieval metalsmith working with charcoal, bellows, and an anvil to a leading-edge semiconductor foundry. Producing a 2-nanometre chip requires extreme ultraviolet (EUV) lithography machines built from hundreds of thousands of precision parts, global chemical supply chains, tens of billions of dollars in capital, and the coordinated knowledge of tens of thousands of specialists. The same concentration holds in AI, where training a frontier model demands multi-billion-dollar GPU clusters and data centres drawing hundreds of megawatts.</li>
+      </ol>
+
+      <p>The modern world is <strong>simultaneously democratising at the top of the abstraction stack and concentrating at the bottom</strong>. In the 1960s, extrapolating forward suggested a future of ever-larger, scarcer mainframes monopolising compute—yet microprocessors inverted that expectation at the top even as chip fabrication concentrated. Higher information density hands leverage to prosumers <em>above</em> the interface, while demanding ever-deeper coordination to build and maintain the substrate <em>below</em> it.</p>
+
+      <p>Push ultra-dense silicon below and ubiquitous interfaces above one step further, and physical infrastructure starts behaving like a reactive organism in the cybernetic sense: express a demand, and a factory interprets it and reorganises raw matter to meet it. Taken to its philosophical limit—an “Internet of Beings” where artefacts sense, communicate, and adapt continuously—the boundary between engineered matter and living tissue blurs.</p>
+
+      <!-- EPILOGUE -->
+      <h2 id="epilogue">Epilogue: The World as Your Laboratory</h2>
+
+      <p>If every institution, standard, and workflow is an evolved bundle of interfaces and optimisations, why does the world look the way it does right now?</p>
+
+      <p>It is tempting for any engineer to look at legacy laws, cultural traditions, or messy human institutions, declare them “inefficient”, and try to rewrite civilisation from scratch over a long weekend. Yet anyone who has maintained a legacy system learns a first rule: never rip out a strange-looking safeguard until you understand what failure mode it was put there to prevent.</p>
+
+      <p>Structures survive across centuries because they sit in a stable equilibrium under real, often invisible constraints. The nuclear and extended family persisted across unrelated civilisations as a robust elementary unit of mutual insurance, child-rearing, and trust transmission; cultural and religious norms often acted as sticky protocols encoding social cohesion for generations who never needed a game-theory textbook to obey them.</p>
+
+      <p><strong>Progress is neither linear nor guaranteed.</strong> Equilibria can be unsentimental. Historians note that the Aztec Triple Alliance left neighbouring enclaves such as Tlaxcala unconquered for decades partly to sustain the ritualised <em>Flower Wars</em> (<em>Xochiyaoyotl</em>)—a brutal, stable geopolitical equilibrium supplying military training and captives.<sup class="cite"><a href="#ref-10">[10]</a></sup> Likewise, modern diplomatic and institutional turning points rarely turn on moral awakening alone; they hinge on realpolitik, shifting cost curves, and strategic leverage. Try to design a utopia while honestly respecting scarcity, incentives, coordination costs, and power, and you will rediscover why much of the status quo exists.</p>
+
+      <p><strong>And yet—nothing in this stack is permanent.</strong></p>
+
+      <p>The accumulated work of civilisation—protocols, mathematics, silicon, institutions, and standards built over millennia—ought to humble us. At the same time, every layer was built by ordinary people solving yesterday’s constraints with yesterday’s tools. Once you understand why a legacy module exists, you can finally ask which parts are still load-bearing—and which can now be refactored, replaced, or automated as constraints shift.</p>
+
+      <p>Entire fields remain untouched; whole abstraction layers have not yet been invented. Treat the world as <strong>your personal laboratory</strong>.</p>
+
+      <p>Change it, build in it, and have fun.</p>
+
+      <p class="coda">(Cue the opening brass fanfare of Richard Strauss’s <a href="https://en.wikipedia.org/wiki/Also_sprach_Zarathustra" target="_blank" rel="noopener"><em>Also sprach Zarathustra</em></a>—the sunrise over a world waiting to be engineered.)</p>
+
+      <!-- REFERENCES -->
+      <section id="references" class="references">
+        <h2>References &amp; Further Reading</h2>
+        <ol>
+          <li id="ref-1"><strong>Levinson, Marc (2006 / 2016).</strong> <a href="https://press.princeton.edu/books/paperback/9780691170817/the-box" target="_blank" rel="noopener"><em>The Box: How the Shipping Container Made the World Smaller and the World Economy Bigger</em></a>. Princeton University Press. Documents Malcom McLean’s 1956 <em>Ideal X</em> voyage and the &gt;90% drop in loading costs per ton.</li>
+          <li id="ref-2"><strong>Heaviside, Oliver (1893–1912).</strong> <em>Electromagnetic Theory</em>, Vol. 2 (1899), on operational calculus: “Shall I refuse my dinner because I do not fully understand the process of digestion?” See <a href="https://en.wikiquote.org/wiki/Oliver_Heaviside" target="_blank" rel="noopener">Wikiquote: Oliver Heaviside</a>.</li>
+          <li id="ref-3"><strong>Block, Ned (1978).</strong> “Troubles with Functionalism,” <em>Minnesota Studies in the Philosophy of Science</em>, 9, 261–325. Discussed in <a href="https://plato.stanford.edu/entries/functionalism/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy: Functionalism</a>.</li>
+          <li id="ref-4"><strong>Meadows, Donella H. (1999).</strong> <a href="https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/" target="_blank" rel="noopener"><em>Leverage Points: Places to Intervene in a System</em></a>. The Sustainability Institute / Academy for Systems Change.</li>
+          <li id="ref-5"><strong>Goodhart, Charles (1975).</strong> “Problems of Monetary Management: The U.K. Experience,” <em>Papers in Monetary Economics</em>, Reserve Bank of Australia; popularised in <strong>Strathern, Marilyn (1997)</strong>, “‘Improving ratings’: audit in the British University system,” <em>European Review</em>, 5(3), 305–321 (p. 308).</li>
+          <li id="ref-6"><strong>Mead, Carver &amp; Conway, Lynn (1980).</strong> <a href="https://ai.eecs.umich.edu/people/conway/VLSI/VLSIText/VLSIText.html" target="_blank" rel="noopener"><em>Introduction to VLSI Systems</em></a>. Addison-Wesley. Archival history preserved by Lynn Conway at the University of Michigan.</li>
+          <li id="ref-7"><strong>Moore, Gordon E. (1965).</strong> <a href="https://newsroom.intel.com/wp-content/uploads/sites/11/2018/05/moores-law-electronics.pdf" target="_blank" rel="noopener">“Cramming more components onto integrated circuits,”</a> <em>Electronics</em>, 38(8), 19 April 1965. Moore completed his PhD in physical chemistry at Caltech in 1954.</li>
+          <li id="ref-8"><strong>Miura, Koryo (1985) &amp; NASA JPL / BYU (2014).</strong> <a href="https://en.wikipedia.org/wiki/Miura_fold" target="_blank" rel="noopener">Miura fold</a> (deployed aboard Japan’s Space Flyer Unit in 1995) and NASA Jet Propulsion Laboratory’s feature <a href="https://www.jpl.nasa.gov/news/solar-power-origami-style/" target="_blank" rel="noopener"><em>Solar Power, Origami-Style</em></a>.</li>
+          <li id="ref-9"><strong>Audoly, Basile &amp; Neukirch, Sébastien (2005).</strong> <a href="https://doi.org/10.1103/PhysRevLett.95.095505" target="_blank" rel="noopener">“Fragmentation of Rods by Cascading Cracks: Why Spaghetti Does Not Break in Half,”</a> <em>Physical Review Letters</em>, 95(9), 095505. Awarded the 2006 Ig Nobel Prize in Physics.</li>
+          <li id="ref-10"><strong>Hassig, Ross (1988).</strong> <em>Aztec Warfare: Imperial Expansion and Political Control</em>. University of Oklahoma Press. Analyses the geopolitical equilibrium of the <a href="https://en.wikipedia.org/wiki/Flower_war" target="_blank" rel="noopener">Flower Wars (<em>Xochiyaoyotl</em>)</a> with Tlaxcala.</li>
+        </ol>
+      </section>
+
+      <nav class="essay-end-nav" aria-label="Post navigation">
+        <a href="../writing.html">&larr; Back to Writing</a>
+        <a href="#top">Back to top &uarr;</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 Y. H. Cheng</span>
+    <div class="footer-links">
+      <a href="../feed.xml">RSS</a>
+      <a href="https://github.com/yhcheng3/yhcheng3.github.io/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="https://github.com/yhcheng3" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+  <script data-goatcounter="https://yhcheng3.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Unpublished essays and their exclusive assets
+drafts/
+
+# OS junk files
+.DS_Store
+Thumbs.db

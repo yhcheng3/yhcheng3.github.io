@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" width="760" height="424" role="img" aria-labelledby="stackTitle stackDesc">
+  <title id="stackTitle">Abstraction Layers Across Engineering and Knowledge</title>
+  <desc id="stackDesc">Side-by-side comparison of the six-layer computing abstraction stack and academic disciplines ordered from fundamental physics up to emergent economics and law.</desc>
+  <defs>
+    <style>
+      .bg { fill: #FAF8F4; }
+      .col-head { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; fill: #2B5B84; }
+      .col-head-r { fill: #4A6B5D; }
+      .rule { stroke: #DED7C8; stroke-width: 1; }
+      .box-l { fill: #FFFFFF; stroke: #C6D5E2; stroke-width: 1.25; }
+      .box-r { fill: #FFFFFF; stroke: #C8D6CE; stroke-width: 1.25; }
+      .label { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14.5px; font-weight: 600; fill: #1C2430; }
+      .badge { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+      .axis-label { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; fill: #6B7482; }
+    </style>
+    <marker id="arrowUp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="0">
+      <path d="M 1 8 L 5 2 L 9 8 z" fill="#8B94A2"/>
+    </marker>
+    <marker id="arrowDown" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="0">
+      <path d="M 1 2 L 5 8 L 9 2 z" fill="#8B94A2"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="424" class="bg"/>
+
+  <!-- Column Headers -->
+  <text x="169" y="24" text-anchor="middle" class="col-head">Computing Stack</text>
+  <line x1="24" y1="36" x2="314" y2="36" class="rule"/>
+
+  <text x="591" y="24" text-anchor="middle" class="col-head col-head-r">Disciplines</text>
+  <line x1="446" y1="36" x2="736" y2="36" class="rule"/>
+
+  <!-- Left Column: Computing Stack -->
+  <rect x="24" y="60" width="290" height="44" rx="5" class="box-l"/>
+  <rect x="24" y="60" width="32" height="44" rx="5" fill="#2B5B84"/>
+  <text x="40" y="86" text-anchor="middle" class="badge">6</text>
+  <text x="72" y="87" class="label">Applications &amp; AI</text>
+
+  <rect x="24" y="116" width="290" height="44" rx="5" class="box-l"/>
+  <rect x="24" y="116" width="32" height="44" rx="5" fill="#396D96"/>
+  <text x="40" y="142" text-anchor="middle" class="badge">5</text>
+  <text x="72" y="143" class="label">Operating System &amp; POSIX</text>
+
+  <rect x="24" y="172" width="290" height="44" rx="5" class="box-l"/>
+  <rect x="24" y="172" width="32" height="44" rx="5" fill="#4B7EA6"/>
+  <text x="40" y="198" text-anchor="middle" class="badge">4</text>
+  <text x="72" y="199" class="label">Instruction Set (ISA)</text>
+
+  <rect x="24" y="228" width="290" height="44" rx="5" class="box-l"/>
+  <rect x="24" y="228" width="32" height="44" rx="5" fill="#6090B5"/>
+  <text x="40" y="254" text-anchor="middle" class="badge">3</text>
+  <text x="72" y="255" class="label">Digital Logic</text>
+
+  <rect x="24" y="284" width="290" height="44" rx="5" class="box-l"/>
+  <rect x="24" y="284" width="32" height="44" rx="5" fill="#77A2C3"/>
+  <text x="40" y="310" text-anchor="middle" class="badge">2</text>
+  <text x="72" y="311" class="label">Transistors &amp; CMOS</text>
+
+  <rect x="24" y="340" width="290" height="44" rx="5" class="box-l"/>
+  <rect x="24" y="340" width="32" height="44" rx="5" fill="#8FB3D0"/>
+  <text x="40" y="366" text-anchor="middle" class="badge">1</text>
+  <text x="72" y="367" class="label">Quantum Physics</text>
+
+  <!-- Center Vertical Axis -->
+  <text x="380" y="50" text-anchor="middle" class="axis-label">EMERGENT</text>
+  <line x1="380" y1="68" x2="380" y2="378" stroke="#9AA3AE" stroke-width="1.4" marker-start="url(#arrowUp)" marker-end="url(#arrowDown)"/>
+  <text x="380" y="406" text-anchor="middle" class="axis-label">FUNDAMENTAL</text>
+
+  <!-- Right Column: Disciplines -->
+  <rect x="446" y="60" width="290" height="44" rx="5" class="box-r"/>
+  <text x="468" y="87" class="label">Economics &amp; Law</text>
+
+  <rect x="446" y="116" width="290" height="44" rx="5" class="box-r"/>
+  <text x="468" y="143" class="label">Psychology</text>
+
+  <rect x="446" y="172" width="290" height="44" rx="5" class="box-r"/>
+  <text x="468" y="199" class="label">Organismal Biology</text>
+
+  <rect x="446" y="228" width="290" height="44" rx="5" class="box-r"/>
+  <text x="468" y="255" class="label">Molecular Biology</text>
+
+  <rect x="446" y="284" width="290" height="44" rx="5" class="box-r"/>
+  <text x="468" y="311" class="label">Chemistry</text>
+
+  <rect x="446" y="340" width="290" height="44" rx="5" class="box-r"/>
+  <text x="468" y="367" class="label">Physics</text>
+</svg>

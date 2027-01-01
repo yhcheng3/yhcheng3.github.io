@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Y. H. Cheng</title>
+    <link>https://yhcheng3.github.io/</link>
+    <description>Essays and shorter notes.</description>
+    <language>en-gb</language>
+    <lastBuildDate>Thu, 31 Dec 2026 05:10:00 GMT</lastBuildDate>
+    <atom:link href="https://yhcheng3.github.io/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>Hong Kong, Taiwan, or Mainland China? A Company Quiz</title>
+      <link>https://yhcheng3.github.io/notes/greater-china-company-quiz.html</link>
+      <guid isPermaLink="true">https://yhcheng3.github.io/notes/greater-china-company-quiz.html</guid>
+      <pubDate>Thu, 31 Dec 2026 05:10:00 GMT</pubDate>
+      <category>Notes</category>
+      <description>A twelve-company quiz on firms whose names point to China: guess whether each belongs to Hong Kong, Taiwan, or mainland China.</description>
+    </item>
+
+    <item>
+      <title>Viewpoints on Post-1949 China</title>
+      <link>https://yhcheng3.github.io/notes/viewpoints-on-post-1949-china.html</link>
+      <guid isPermaLink="true">https://yhcheng3.github.io/notes/viewpoints-on-post-1949-china.html</guid>
+      <pubDate>Thu, 31 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Notes</category>
+      <description>A short collection of viewpoints on post-1949 Chinese history, possibly unfamiliar to an English audience, picked up during undergraduate years in mainland China, on Chinese forums, and on English-language Quora.</description>
+    </item>
+
+    <item>
+      <title>An Engineer’s Guide to the World</title>
+      <link>https://yhcheng3.github.io/essays/engineers-guide-to-the-world.html</link>
+      <guid isPermaLink="true">https://yhcheng3.github.io/essays/engineers-guide-to-the-world.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Systems</category>
+      <description>Looking at technologies, institutions, and everyday systems through three engineering lenses: protocols, abstractions, and optimisation.</description>
+    </item>
+  </channel>
+</rss>
